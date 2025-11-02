@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex AI Creativity - AI Video Solutions</title>
+    <!-- Use direct link to the logo for the favicon -->
+    <link rel="icon" href="https://raw.githubusercontent.com/user-attachments/files/15865223/Image.1.png" type="image/png">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Embedded CSS -->
+    <style>
+        /* General Styling */
+        :root {
+            --primary-color: #6200EE; /* Deep Purple */
+            --secondary-color: #03DAC6; /* Teal */
+            --dark-bg: #1A0033; /* Even darker purple for deeper contrast */
+            --light-bg: #F0E6FF; /* Very light purple */
+            --text-color: #E0E0E0; /* Light gray for readability on dark */
+            --heading-color: #FFFFFF; /* White for headings */
+            --form-bg: rgba(255, 255, 255, 0.1); /* Slightly transparent white for form */
+            --border-color: rgba(255, 255, 255, 0.2); /* Light border */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--dark-bg);
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--primary-color);
+        }
+
+        h1, h2, h3 {
+            color: var(--heading-color);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.5rem; }
+        h3 { font-size: 1.8rem; }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .section {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .light-bg {
+            background-color: var(--light-bg);
+            color: #333; /* Darker text for light background */
+        }
+        .light-bg h2, .light-bg h3 {
+            color: var(--primary-color);
+        }
+
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: var(--dark-bg);
+            margin-top: 1.5rem;
+        }
+
+        .btn-primary:hover {
+            background-color: #02a898;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--primary-color);
+            color: var(--heading-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #5100c8;
+            transform: translateY(-2px);
+        }
+
+        /* Header/Hero Section */
+        .hero-section {
+            /* Use the cover image as the background */
+            background-image: linear-gradient(rgba(26, 0, 51, 0.7), rgba(98, 0, 238, 0.5)), url('https://raw.githubusercontent.com/user-attachments/files/15865224/Image.2.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .logo-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        .logo {
+            width: 200px; /* Adjust as needed */
+            height: auto;
+        }
+
+        .hero-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding-top: 100px; /* Space for logo */
+            padding-bottom: 50px;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+
+        .header-contact {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            text-align: right;
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+        .header-contact p {
+            margin: 0;
+        }
+
+
+        /* Features Section */
+        #features {
+            background-color: var(--dark-bg);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 15px;
+            transition: transform 0.3s ease, background 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-item h3 {
+            color: var(--secondary-color);
+            font-size: 1.6rem;
+        }
+
+        /* Why Us Section */
+        #why-us {
+            background-color: var(--light-bg);
+            color: #333;
+        }
+        #why-us h2 {
+            color: var(--primary-color);
+        }
+        .why-us-content {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 50px;
+            margin-top: 3rem;
+            text-align: left;
+        }
+        .why-us-text {
+            flex: 1;
+            font-size: 1.1rem;
+        }
+        .why-us-text strong {
+            color: var(--primary-color);
+        }
+        .why-us-text em { /* Style for emphasis */
+            font-style: italic;
+            color: var(--primary-color);
+        }
+        .why-us-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Use the cover image again, but this time inline */
+        .why-us-image .cover-image-section {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--dark-bg);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--heading-color);
+        }
+        .contact-section .subheading {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--form-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: rgba(0, 0, 0, 0.3);
+            color: var(--heading-color);
+            font-size: 1rem;
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--secondary-color);
+            background-color: rgba(0, 0, 0, 0.5);
+            outline: none;
+        }
+
+        .contact-form .btn-secondary {
+            width: 100%;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            padding: 15px;
+        }
+
+        .form-status {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            min-height: 40px; /* Ensure space even when empty */
+            transition: background-color 0.3s ease, color 0.3s ease;
+            color: white; /* Default text color for messages */
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: var(--heading-color);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        footer a {
+            color: var(--heading-color);
+            margin-left: 10px;
+        }
+        footer a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            .why-us-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .why-us-text {
+                text-align: left; /* Keep text readable */
+            }
+            .why-us-image {
+                margin-top: 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            h3 { font-size: 1.5rem; }
+
+            .hero-section {
+                padding-top: 100px;
+                padding-bottom: 80px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .logo-container {
+                top: 15px;
+                left: 15px;
+            }
+            .logo {
+                width: 150px;
+            }
+            .header-contact {
+                bottom: 15px;
+                right: 15px;
+                font-size: 1rem;
+            }
+            .section {
+                padding: 40px 5%;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .why-us-content {
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero-section">
+        <div class="logo-container">
+            <!-- Use direct link to the logo -->
+            <img src="https://raw.githubusercontent.com/user-attachments/files/15865223/Image.1.png" alt="Apex AI Creativity Logo" class="logo">
+        </div>
+        <div class="hero-content">
+            <!-- NEW TEXT -->
+            <h1>Your Vision. Our AI.<br>Final Cut in 24 Hours.</h1>
+            <p>We craft stunning, story-driven videos for your brand. Forget the film crew.</p>
+            <a href="#contact" class="btn btn-primary">Start Your Project</a>
+        </div>
+        <div class="header-contact">
+            <p>+1 (240) 663-9124</p>
+            <p>Maryland, USA</p>
+        </div>
+    </header>
+
+    <section id="features" class="section">
+        <!-- NEW TEXT -->
+        <h2>The New Production Standard</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <!-- NEW TEXT -->
+                <h3>🚀 The 24-Hour Final Cut</h3>
+                <p>From your idea to a polished video, delivered in one day.</p>
+            </div>
+            <div class="feature-item">
+                <!-- NEW TEXT -->
+                <h3>💡 The Virtual Art Director</h3>
+                <p>We don't just 'generate'. We direct the AI to craft the perfect script, story, and shot.</p>
+            </div>
+            <div class="feature-item">
+                <!-- NEW TEXT -->
+                <h3>💰 The $99 Price Tag</h3>
+                <p>Get a complete, professionally-edited video for less than a single stock photo.</p>
+            </div>
+            <div class="feature-item">
+                <!-- NEW TEXT -->
+                <h3>🎯 Built for Every Screen</h3>
+                <p>Vertical for TikTok, wide for YouTube, square for Insta. We deliver for every platform.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-us" class="section light-bg">
+        <!-- NEW TEXT -->
+        <h2>We're Not a Tool. We're Your Studio.</h2>
+        <div class="why-us-content">
+            <div class="why-us-text">
+                <!-- NEW TEXT -->
+                <p><strong>Stop burning your budget on crews, influencers, and editors.</strong></p>
+                <p>You've seen generic AI. It's messy. We are different. We are digital craftsmen. Our specialty is <em>control</em>. We build consistent characters, create believable worlds, and write scripts that actually sell.</p>
+                <p>You get a polished, final-cut video with professional sound and editing. It's ready for your ad campaign, your social feed, or your website. All starting at just $99.</p>
+            </div>
+            <div class="why-us-image">
+                <!-- Use direct link to the cover image -->
+                <img src="https://raw.githubusercontent.com/user-attachments/files/15865224/Image.2.png" alt="Creative Video Solutions Powered by AI" class="cover-image-section">
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+        <!-- NEW TEXT -->
+        <h2>Let's Make Your Next Video.</h2>
+        <p class="subheading">You've got the idea. We've got the studio. Let's get to work.</p>
+        <form id="contactForm" class="contact-form">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <!-- NEW TEXT -->
+                <label for="message">What's the project?</label>
+                <textarea id="message" name="message" rows="5" placeholder="e.g., '30-sec ad for my new shoe line, vertical, high-energy...'" required></textarea>
+            </div>
+            <!-- NEW TEXT -->
+            <button type="submit" class="btn btn-secondary" id="submitButton">Start Production</button>
+            <div id="formStatus" class="form-status"></div>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Apex AI Creativity. All rights reserved.</p>
+        <a href="mailto:info@apexaicreativity.com">info@apexaicreativity.com</a>
+    </footer>
+
+    <!-- Embedded JavaScript -->
+    <script>
+        // <!-- ====================================================================== -->
+        // <!-- IMPORTANT!                                                             -->
+        // <!-- 1. Follow the Google Apps Script setup from our previous chat.         -->
+        // <!-- 2. Paste your Google Web App URL here.                                 -->
+        // <!-- ====================================================================== -->
+        const scriptURL = 'YOUR_WEB_APP_URL_HERE';
+        
+        const form = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+        const submitButton = document.getElementById('submitButton');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            
+            // Disable button and show sending status
+            submitButton.disabled = true;
+            submitButton.textContent = 'Sending...';
+            formStatus.textContent = 'Submitting your inquiry...';
+            formStatus.style.backgroundColor = 'rgba(98, 0, 238, 0.5)'; // Primary color, slightly transparent
+            formStatus.style.display = 'block';
+
+            // Use fetch to send data
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => response.json()) // Assuming your script returns JSON
+                .then(data => {
+                    if (data.result === 'success') {
+                        // Success
+                        formStatus.textContent = 'Thank you! Your inquiry has been sent.';
+                        formStatus.style.backgroundColor = '#4CAF50'; // Green
+                        form.reset();
+                    } else {
+                        // Handle cases where script runs but reports an issue
+                        throw new Error(data.error || 'Unknown error from server.');
+                    }
+                })
+                .catch(error => {
+                    // Failure
+                    console.error('Error!', error.message);
+                    formStatus.textContent = 'Oops! There was an error. Please try again.';
+                    formStatus.style.backgroundColor = '#F44336'; // Red
+                })
+                .finally(() => {
+                    // Re-enable button
+                    submitButton.disabled = false;
+                    // NEW TEXT
+                    submitButton.textContent = 'Start Production';
+                    
+                    // Hide status message after 5 seconds
+                    setTimeout(() => {
+                        formStatus.textContent = '';
+                        formStatus.style.display = 'none';
+                        formStatus.style.backgroundColor = 'transparent';
+                    }, 5000);
+                });
+        });
+    </script>
+</body>
+</html>
